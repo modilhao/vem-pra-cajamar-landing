@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Tokens do Design System */
+:root {
+  /* Base */
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Primárias */
+  --primary-blue: #003366;
+  --primary-blue-light: #0055AA;
+  --primary-green: #2D5016;
+
+  /* Secundárias */
+  --secondary-orange: #FF6B35;
+  --secondary-gold: #D4AF37;
+
+  /* Neutros */
+  --neutral-white: #FFFFFF;
+  --neutral-gray-50: #F8F9FA;
+  --neutral-gray-100: #E9ECEF;
+  --neutral-gray-300: #DEE2E6;
+  --neutral-gray-600: #6C757D;
+  --neutral-gray-900: #212529;
+
+  /* Feedback */
+  --success: #28A745;
+  --warning: #FFC107;
+  --error: #DC3545;
+}
+
+/* Mapeamento Tailwind v4 (@theme inline) */
+@theme inline {
+  --color-background: var(--neutral-white);
+  --color-foreground: var(--neutral-gray-900);
+  --color-primary: var(--primary-blue);
+  --color-primary-hover: var(--primary-blue-light);
+  --color-accent: var(--secondary-orange);
+  --color-muted: var(--neutral-gray-600);
+
+  --font-sans: var(--font-primary);
+  --font-heading: var(--font-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    /* Tokens de tema utilizados no layout */
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+    --color-muted: #9aa0a6;
+  }
+}
+
+/* Base */
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Acessibilidade: states e foco visível */
+:focus-visible {
+  outline: 2px solid var(--primary-blue-light);
+  outline-offset: 2px;
+}
+
+/* Utilitários simples */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+}
